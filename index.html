@@ -1,234 +1,359 @@
-<!-- Generated with Claude -->
-
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Business Analytics Portfolio</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="François-Xavier Charbonneau’s data science and business analytics portfolio, featuring a bank marketing classification case study.">
+<meta name="theme-color" content="#15191b">
+<title>François-Xavier Charbonneau | Data Science &amp; Business Analytics</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --background: #15191b;
+    --panel: #20272a;
+    --text: #f4f1e8;
+    --muted: #bec9c8;
+    --teal: #83e5d1;
+    --line: #485657;
+    --track: #3c4b4b;
+    --space: clamp(3rem, 7vw, 6rem);
+    font: 100%/1.6 system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--text); background: var(--background); }
+  h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+  a { color: var(--teal); text-underline-offset: .24em; }
+  a:hover { text-decoration-thickness: .13em; }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+  .skip { position: absolute; top: 1rem; left: 1rem; z-index: 3; padding: .6rem; background: var(--panel); }
+  .skip:not(:focus) { clip-path: inset(50%); }
+  .bar, footer { border-bottom: 1px solid var(--line); }
+  .bar .wrap, footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1.75rem; flex-wrap: wrap; padding-block: .65rem; }
+  .wordmark { font-weight: 800; letter-spacing: .13em; color: var(--teal); text-decoration: none; }
+  nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.15rem; }
+  nav a, nav span { display: inline-flex; min-height: 44px; align-items: center; font-size: .92rem; }
+  nav a { color: var(--text); text-decoration: none; }
+  nav a:hover { color: var(--teal); text-decoration: underline; }
+  .hero { padding-block: var(--space); border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--teal); font: 700 .78rem/1.5 ui-monospace, Consolas, monospace; letter-spacing: .13em; text-transform: uppercase; }
+  h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.055em; line-height: .98; }
+  h1 { font-size: clamp(2.8rem, 9.7vw, 8rem); overflow-wrap: anywhere; margin-block: .65rem 1.15rem; }
+  h1 span { display: block; color: var(--teal); }
+  h2 { font-size: clamp(2.35rem, 6.5vw, 5.5rem); margin-block: .52rem 1.15rem; }
+  h3 { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.24; }
+  .hero .lead { font-size: clamp(1.05rem, 2vw, 1.3rem); max-width: 50ch; }
+  .lead, .note { color: var(--muted); }
+  .actions { margin-top: 1.15rem; }
+  .actions a { display: inline-flex; align-items: center; min-height: 44px; }
+  .primary { padding: .55rem .9rem; background: var(--teal); color: #122623; border-radius: .25rem; text-decoration: none; font-weight: 750; }
+  .primary:hover { background: #b1f3e6; }
+  .section { padding-block: var(--space); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
 
-    <style>
-      /* ============================================================
-       BASIC STYLES — students can tweak colors/fonts here
-       ============================================================ */
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
 
-      body {
-        font-family: Arial, Helvetica, sans-serif;
-        color: #222;
-        background: #f7f7f7;
-        line-height: 1.5;
-      }
 
-      .container {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 40px 20px;
-      }
 
-      /* ---------- HEADER (photo + name + subheading) ---------- */
-      header {
-        text-align: center;
-        margin-bottom: 30px;
-      }
 
-      /* Empty space for photo — replace with your own <img> if you like */
-      .photo {
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        background: #ddd;
-        border: 2px dashed #aaa;
-        margin: 0 auto 16px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 13px;
-      }
+  .chart { min-width: 0; padding: clamp(1rem, 3vw, 1.65rem); background: var(--panel); border-radius: .55rem; }
+  .chart h3 + p, .chart h3 + figcaption { margin-top: .4rem; }
+  .chart p, figcaption { color: var(--muted); }
+  .chart fieldset { margin: .9rem 0 0; padding: 0; border: 0; min-width: 0; }
+  .chart legend { padding: 0; margin-bottom: .35rem; }
+  .options { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .options label, select { min-height: 44px; border: 1px solid var(--line); border-radius: .28rem; padding: .35rem .55rem; color: var(--text); background: var(--background); font: inherit; }
+  .options label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
+  input { margin: 0; accent-color: var(--teal); }
+  .big { display: block; margin-top: .7rem; font: 400 clamp(3rem, 7vw, 5.4rem)/1 Georgia, serif; color: var(--teal); }
+  .marks { list-style: none; padding: 0; margin: .85rem 0; }
+  .marks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .2rem .65rem; margin-bottom: .6rem; }
+  .marks strong { font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1/-1; display: block; height: .43rem; background: var(--track); border-radius: .25rem; overflow: hidden; }
+  .track span { display: block; height: 100%; width: var(--value); background: var(--teal); }
+  .marks li:nth-child(even) .track span { background: #a8c0ea; }
 
-      header h1 {
-        font-size: 28px;
-        margin-bottom: 6px;
-      } /* NAME */
-      header p {
-        font-size: 16px;
-        color: #555;
-      } /* EXPERIENCES */
+  details { border-top: 1px solid var(--line); margin-top: .9rem; }
+  summary { padding-block: .65rem; min-height: 44px; cursor: pointer; color: var(--teal); font-weight: 650; }
+  details > p { margin: 0 0 .75rem; }
 
-      /* ---------- TABS ---------- */
-      .tabs {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 24px;
-      }
 
-      .tab-button {
-        padding: 10px 22px;
-        border: 1px solid #ccc;
-        background: #fff;
-        cursor: pointer;
-        font-size: 15px;
-        border-radius: 4px;
-      }
 
-      .tab-button.active {
-        background: #2c3e50;
-        color: #fff;
-        border-color: #2c3e50;
-      }
 
-      /* ---------- TAB CONTENT ---------- */
-      .tab-content {
-        display: none;
-      }
-      .tab-content.active {
-        display: block;
-      }
 
-      .panel {
-        background: #fff;
-        border: 1px solid #eee;
-        border-radius: 6px;
-        padding: 24px;
-      }
 
-      /* ---------- PROJECT CARDS (1 x 3 grid) ---------- */
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
+  .about { border-top: 1px solid var(--line); }
+  .capabilities { border-top: 1px solid var(--line); }
+  .capabilities div { padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .capabilities dt { font-weight: 750; }
+  footer { border-top: 1px solid var(--line); border-bottom: 0; color: var(--muted); }
 
-      .card {
-        border: 1px solid #eee;
-        border-radius: 6px;
-        overflow: hidden;
-        background: #fff;
-      }
 
-      /* Empty space for project photo */
-      .card-photo {
-        height: 120px;
-        background: #ddd;
-        border-bottom: 1px dashed #aaa;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #888;
-        font-size: 12px;
-      }
+  .marks .leader .track span { background: var(--teal); }
 
-      .card-text {
-        padding: 14px;
-      }
-      .card-text h3 {
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-      .card-text p {
-        font-size: 14px;
-        color: #555;
-      }
 
-      /* ---------- MOBILE: stack cards vertically ---------- */
-      @media (max-width: 640px) {
-        .cards {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
 
-  <body>
-    <div class="container">
-      <!-- ============================================================
-         HEADER: photo, name, experiences
-         ============================================================ -->
-      <header>
-        <!-- Replace this div with <img src="your-photo.jpg" class="photo"> -->
-        <img src="gallery/monke.jpg" class="photo">
 
-        <h1>François-Xavier Charbonneau </h1>
-        <p>Data Analyst · SQL · Python</p>
-      </header>
 
-      <!-- ============================================================
-         TABS
-         ============================================================ -->
-      <div class="tabs">
-        <button class="tab-button active" onclick="showTab('about')">
-          About Me
-        </button>
-        <button class="tab-button" onclick="showTab('projects')">
-          Projects
-        </button>
-      </div>
 
-      <!-- ---------- TAB 1: ABOUT ME ---------- -->
-      <div id="about" class="tab-content active">
-        <div class="panel">
-          <p>
-            There isn't much to say about me.
-          </p>
-        </div>
-      </div>
 
-      <!-- ---------- TAB 2: PROJECTS ---------- -->
-      <div id="projects" class="tab-content">
-        <div class="cards">
-          <!-- CARD 1 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
-          </div>
 
-          <!-- CARD 2 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
-          </div>
 
-          <!-- CARD 3 -->
-          <div class="card">
-            <div class="card-photo">Project Image</div>
-            <div class="card-text">
-              <h3>Project Title</h3>
-              <p>Short description of what you did and the tools you used.</p>
-            </div>
-          </div>
-        </div>
+  .workflow-modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .6rem 1.25rem; margin-block: .8rem; }
+  .workflow-modules dd { color: var(--muted); }
+  .workflow-modules div { border-top: 1px solid var(--line); padding-top: .45rem; }
+  .workflow-modules dt, .command { color: var(--teal); font-weight: 700; }
+  @media (max-width: 46rem) { .two { grid-template-columns: 1fr; gap: 1.35rem; } }
+  @media (max-width: 25rem) { .wrap { width: calc(100% - 2rem); } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (forced-colors: active) { .track { border: 1px solid CanvasText; } .track span { forced-color-adjust: none; background: Highlight !important; } }
+
+  .case-study > h2 { max-width: 15ch; }
+  .opening { margin-top: 1.75rem; }
+  .opening h3 { margin-block: .35rem .5rem; }
+  .opening p:last-child, .stage-intro, .technical details p { color: var(--muted); }
+  .case-stage { border-top: 1px solid var(--line); margin-top: clamp(2.5rem, 6vw, 5rem); padding-top: clamp(1.35rem, 4vw, 2.25rem); }
+  .stage-title { font-family: Georgia, serif; font-size: clamp(1.85rem, 4.4vw, 3.3rem); font-weight: 400; letter-spacing: -.035em; margin: .35rem 0 .65rem; }
+  .stage-intro { max-width: 74ch; }
+  .case-stage .chart { margin-top: 1.15rem; }
+  .chart h4 { color: var(--text); font-size: clamp(1.15rem, 2.7vw, 1.55rem); line-height: 1.25; margin-bottom: .35rem; }
+  .marks { margin-block: 1rem; }
+  .marks li { margin-bottom: .75rem; }
+  .marks li small { color: var(--muted); font-size: .82em; }
+  .marks .track { height: .65rem; }
+  .marks li .track span { background: var(--teal); }
+  .marks li.reference .track span { background: #a1b2bc; }
+  .planner .assumptions, .planner .outcome, .planner .net { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.75rem; }
+  .assumptions { margin-block: 1rem; }
+  .assumptions label { display: grid; gap: .3rem; align-content: start; }
+  .assumptions input { min-height: 44px; width: 100%; min-width: 0; padding: .45rem .7rem; border: 1px solid #758788; border-radius: .28rem; background: var(--background); color: var(--text); font: inherit; }
+  .planner-results, #economics { border-top: 1px solid var(--line); margin-top: .9rem; padding-top: .85rem; }
+  .outcome .big { margin-top: .2rem; }
+  .outcome > div + div .big { color: var(--text); }
+  .net { margin-top: .65rem; }
+  .net strong { display: block; color: var(--text); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .validation { margin-top: .75rem; font-weight: 700; }
+  .fine-print { margin-top: .85rem; font-size: .91rem; max-width: 98ch; }
+  .technical details { margin-top: .85rem; }
+  .technical .workflow-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 34rem) {
+    .planner .assumptions, .technical .workflow-modules { grid-template-columns: 1fr; }
+    .planner .outcome, .planner .net { gap: .6rem; }
+  }
+</style>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="#home" aria-label="François-Xavier Charbonneau, home">FXC</a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About Me</a><a href="#projects">Projects</a>
+      <a href="https://github.com/f-x-sys">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <p class="eyebrow">Data Science &amp; Business Analytics</p>
+      <h1 id="name">François-Xavier <span>Charbonneau</span></h1>
+      <p class="lead">I bring a marketer’s eye to data science. I mod video games in my spare time and bring the same curiosity to business problems.</p>
+      <div class="actions">
+        <a class="primary" href="#projects">Explore the case study ↓</a>
+        <a href="https://github.com/f-x-sys">GitHub ↗</a>
       </div>
     </div>
+  </section>
 
-    <!-- ============================================================
-       SIMPLE TAB SWITCHING SCRIPT
-       ============================================================ -->
-    <script>
-      function showTab(id) {
-        // hide all tab contents
-        document.querySelectorAll(".tab-content").forEach(function (el) {
-          el.classList.remove("active");
-        });
-        // remove active state from all buttons
-        document.querySelectorAll(".tab-button").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
-        // show the selected tab + highlight the clicked button
-        document.getElementById(id).classList.add("active");
-        event.target.classList.add("active");
-      }
-    </script>
-  </body>
+  <article class="section wrap case-study" id="projects" aria-labelledby="project-title">
+    <p class="eyebrow">Bank Marketing Classification</p>
+    <h2 id="project-title">Who should the bank call first?</h2>
+    <div class="two opening">
+      <section aria-labelledby="situation-title">
+        <p class="eyebrow">Situation</p>
+        <h3 id="situation-title">Calling time is limited</h3>
+        <p>When a team has fewer calling slots than eligible customers, an unprioritized list can spend scarce time on people unlikely to subscribe to a term deposit.</p>
+      </section>
+      <section aria-labelledby="task-title">
+        <p class="eyebrow">Task</p>
+        <h3 id="task-title">Build a shortlist before the first call</h3>
+        <p>I used 45,211 historical campaign records to rank contacts using information available before outreach and test how the shortlist changes as capacity expands.</p>
+      </section>
+    </div>
+
+    <section class="case-stage" aria-labelledby="action-title">
+      <p class="eyebrow">Action</p>
+      <h3 class="stage-title" id="action-title">What did past campaigns reveal?</h3>
+      <p class="stage-intro">I examined where subscriptions were concentrated, then used a predictive model to combine campaign history with other pre-contact information.</p>
+      <figure class="chart intelligence" aria-labelledby="customer-title">
+        <figcaption>
+          <h4 id="customer-title">Previous campaign outcome</h4>
+          <p>Historical subscription rates by prior outcome in the training data. The overall rate provides context from the full dataset.</p>
+        </figcaption>
+        <ul class="marks">
+            <li><span>Previous campaign succeeded <small>· 1,192 records</small></span><strong>65.10%</strong><span class="track" aria-hidden="true"><span style="--value:65.10%"></span></span></li>
+            <li class="reference"><span>Overall dataset <small>· 45,211 records</small></span><strong>11.70%</strong><span class="track" aria-hidden="true"><span style="--value:11.70%"></span></span></li>
+            <li class="reference"><span>Previous outcome unknown <small>· 29,553 records</small></span><strong>9.09%</strong><span class="track" aria-hidden="true"><span style="--value:9.09%"></span></span></li>
+        </ul>
+        <p>Prior success was a strong signal. An unknown outcome still included subscribers, so missing campaign history alone would be a poor reason to rule customers out. These rates describe historical associations.</p>
+        <details>
+          <summary>Other recorded outcomes</summary>
+          <p>Customers whose prior campaign failed subscribed at 12.98% (3,946 records). The “other” outcome group subscribed at 17.33% (1,477 records). Both rates come from the training data.</p>
+        </details>
+      </figure>
+    </section>
+
+    <section class="case-stage" aria-labelledby="result-title">
+      <p class="eyebrow">Result</p>
+      <h3 class="stage-title" id="result-title">A shortlist the team can size to capacity</h3>
+      <p class="stage-intro">In the held-out test set, 77 of the 100 highest-ranked contacts had subscribed historically, 6.58× the test-set rate. The simulator applies that same retrospective evaluation to four tested capacities.</p>
+
+      <section class="chart planner" aria-labelledby="planner-title">
+        <h4 id="planner-title">Campaign planning simulator</h4>
+        <p id="assumption-note">Set a contact limit and try hypothetical costs and contribution per subscription in CAD.</p>
+        <form id="scenario" aria-describedby="assumption-note" hidden>
+          <fieldset>
+            <legend>How many contacts can your team call?</legend>
+            <div class="options">
+              <label><input type="radio" name="capacity" value="100"> 100</label>
+              <label><input type="radio" name="capacity" value="250"> 250</label>
+              <label><input type="radio" name="capacity" value="500" checked> 500</label>
+              <label><input type="radio" name="capacity" value="1000"> 1,000</label>
+            </div>
+          </fieldset>
+          <div class="assumptions two">
+            <label for="cost">Cost per contact (CAD)
+              <input id="cost" name="cost" type="number" inputmode="decimal" min="0" step="any" value="5" required>
+            </label>
+            <label for="contribution">Contribution per subscription (CAD)
+              <input id="contribution" name="contribution" type="number" inputmode="decimal" min="0" step="any" value="100" required>
+            </label>
+          </div>
+        </form>
+        <noscript><p>The example below uses 500 contacts, $5 per contact and $100 per subscription. Enable JavaScript to change those assumptions.</p></noscript>
+        <div class="planner-results" aria-live="polite" aria-atomic="true">
+          <div class="two outcome">
+            <div><span>Model-ranked shortlist</span><strong class="big" id="ranked-count">281</strong><p>Observed historical subscribers</p></div>
+            <div><span>Random shortlist</span><strong class="big" id="random-count">58.5</strong><p>Expected historical subscribers</p></div>
+          </div>
+          <p id="scenario-error" class="validation" hidden></p>
+          <div id="economics">
+            <p>Contact expenditure for either shortlist <strong id="spend">$2,500.00</strong></p>
+            <div class="two net">
+              <p>Model-ranked illustrative net <strong id="ranked-net">$25,600.00</strong></p>
+              <p>Random illustrative net <strong id="random-net">$3,349.83</strong></p>
+            </div>
+          </div>
+        </div>
+        <p class="fine-print">Random selection uses the exact test-set rate (1,058 subscribers out of 9,043 records). Illustrative net equals subscriber count × contribution minus contact expenditure. The model counts reflect historical outcomes, so these scenarios cannot establish incremental subscriptions or realized profitability.</p>
+      </section>
+
+      <figure class="chart marginal" aria-labelledby="marginal-title">
+        <figcaption>
+          <h4 id="marginal-title">What does the next block of calls add?</h4>
+          <p>Historical subscription rates within each additional block of ranked contacts.</p>
+        </figcaption>
+        <ul class="marks">
+            <li><span>First 100 contacts <small>· 77 subscribers</small></span><strong>77.0%</strong><span class="track" aria-hidden="true"><span style="--value:77.0%"></span></span></li>
+            <li><span>Next 150 contacts <small>· 90 subscribers</small></span><strong>60.0%</strong><span class="track" aria-hidden="true"><span style="--value:60.0%"></span></span></li>
+            <li><span>Next 250 contacts <small>· 114 subscribers</small></span><strong>45.6%</strong><span class="track" aria-hidden="true"><span style="--value:45.6%"></span></span></li>
+            <li><span>Next 500 contacts <small>· 152 subscribers</small></span><strong>30.4%</strong><span class="track" aria-hidden="true"><span style="--value:30.4%"></span></span></li>
+        </ul>
+        <p>The last 500 contacts add more historical subscribers than the first 100, but yield just 30.4 subscribers per 100 calls, versus 77 in the first block. Expanding reach trades off against the expected efficiency of each additional call.</p>
+      </figure>
+    </section>
+
+    <section class="case-stage technical" aria-labelledby="technical-title">
+      <h3 class="stage-title" id="technical-title">How I built a repeatable workflow</h3>
+      <dl class="workflow-modules">
+        <div><dt>Prepare pre-contact data</dt><dd><code>data.py</code> validates the source and creates a stratified 80/20 split. The model uses 11 inputs available before outreach and excludes current call duration.</dd></div>
+        <div><dt>Build reusable features</dt><dd><code>preprocessing.py</code> separates previous-contact status from elapsed days, scales numeric inputs and encodes categories within the training pipeline.</dd></div>
+        <div><dt>Compare and select models</dt><dd><code>train.py</code> compares four classifiers on shared stratified folds. XGBoost led on average precision, and a randomized search tuned it on development data.</dd></div>
+        <div><dt>Evaluate outreach decisions</dt><dd><code>evaluate.py</code> selects a cutoff from out-of-fold scores and tests ranked shortlists at fixed contact budgets on the held-out set.</dd></div>
+      </dl>
+      <p class="stage-intro">With the data and dependencies in place, <code class="command">python main.py</code> runs the local batch workflow with a fixed seed and exports five CSVs. The public project contains the notebook and README. The standalone modules and exports were reviewed in the local copy.</p>
+      <details>
+        <summary>Technical results and evaluation limits</summary>
+        <p>Tuning raised mean five-fold average precision from 0.3821 to 0.3846 across a 20-configuration search with 100 validation fits plus a refit. On the held-out set, average precision was 0.3858, ROC AUC was 0.7377, and Brier score was 0.0874. The F1-selected cutoff of 0.1787 increased test F1 from 0.2722 to 0.4145 while trading precision for recall.</p>
+        <p>The random holdout tests historical ranking performance. A later-campaign holdout and a controlled campaign would help assess generalization and incremental subscriptions.</p>
+      </details>
+      <div class="actions">
+        <a href="https://github.com/f-x-sys/Academic-Projects/tree/main/Machine-Learning-Bank%20Marketing">GitHub project ↗</a>
+        <a href="https://github.com/f-x-sys/Academic-Projects/blob/main/Machine-Learning-Bank%20Marketing/README.md">Project README ↗</a>
+        <a href="https://github.com/f-x-sys/Academic-Projects/blob/main/Machine-Learning-Bank%20Marketing/Machine-Learning-Bank%20Marketing.ipynb">Original notebook ↗</a>
+      </div>
+    </section>
+  </article>
+
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <p class="eyebrow">About Me</p>
+      <h2 id="about-title">From marketing to machine learning</h2>
+      <div class="two">
+        <div class="bio">
+          <p>I studied marketing in my Bachelor of Commerce and pursued a Master of Management in Analytics at McGill University. Marketing got me interested in why people respond to an offer. Analytics gave me ways to test those ideas and decide where to focus.</p>
+          <p>I’ve applied analytics and automation to business reporting. I’m drawn to predictive modeling, optimization and the decisions they support. Away from work, I tinker with PCs, mod video games and follow fashion. I enjoy seeing what a deliberate change can do, whether I’m tuning a system or trying a different design.</p>
+        </div>
+        <dl class="capabilities" aria-label="Technical capabilities">
+          <div><dt>Programming</dt><dd>Python, SQL, R</dd></div>
+          <div><dt>Machine Learning</dt><dd>Regression, classification, ensemble methods</dd></div>
+          <div><dt>Analytical Methods</dt><dd>Statistical analysis, optimization, simulation</dd></div>
+          <div><dt>Tools</dt><dd>pandas, scikit-learn, XGBoost, Matplotlib, seaborn</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>François-Xavier Charbonneau</span><a href="#home">Back to top ↑</a></div></footer>
+<script>
+  // Observed subscriber counts at the four tested budgets only.
+  const rankedSubscribers = new Map([[100, 77], [250, 167], [500, 281], [1000, 433]]);
+  const historicalRate = 1058 / 9043;
+  const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
+  const form = document.querySelector('#scenario');
+  const costInput = document.querySelector('#cost');
+  const contributionInput = document.querySelector('#contribution');
+  const economics = document.querySelector('#economics');
+  const error = document.querySelector('#scenario-error');
+  const rankedCount = document.querySelector('#ranked-count');
+  const randomCount = document.querySelector('#random-count');
+  const spend = document.querySelector('#spend');
+  const rankedNet = document.querySelector('#ranked-net');
+  const randomNet = document.querySelector('#random-net');
+
+  function updateScenario() {
+    const capacity = Number(form.elements.capacity.value);
+    const observed = rankedSubscribers.get(capacity);
+    const expected = capacity * historicalRate;
+    rankedCount.textContent = observed;
+    randomCount.textContent = expected.toFixed(1);
+
+    const cost = costInput.valueAsNumber;
+    const contribution = contributionInput.valueAsNumber;
+    const expenditure = capacity * cost;
+    const netRanked = observed * contribution - expenditure;
+    const netRandom = expected * contribution - expenditure;
+    const valid = costInput.validity.valid && contributionInput.validity.valid &&
+      [expenditure, netRanked, netRandom].every(Number.isFinite);
+
+    economics.hidden = !valid;
+    error.hidden = valid;
+    if (!valid) {
+      error.textContent = 'Enter two non-negative amounts that can be calculated.';
+      return;
+    }
+
+    spend.textContent = money.format(expenditure);
+    rankedNet.textContent = money.format(netRanked);
+    randomNet.textContent = money.format(netRandom);
+  }
+
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', updateScenario);
+  updateScenario();
+  form.hidden = false;
+</script>
+</body>
 </html>
